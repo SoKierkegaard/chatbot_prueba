@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Memory Bot</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="sidebar">
+      <button class="new-chat-btn" onclick="createNewChat()">+ New Chat</button>
+      <div id="chat-list"></div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header" id="chat-header">Select a Chat</div>
+
+      <div id="chat-box"></div>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="user-input"
+          placeholder="Type a message..."
+          onkeypress="handleEnter(event)"
+          disabled
+        />
+        <button id="send-btn" onclick="sendMessage()" disabled>Send</button>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
